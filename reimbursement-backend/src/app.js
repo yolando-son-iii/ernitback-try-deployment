@@ -1,4 +1,4 @@
-//reimbursement-backend/src/app.js
+//reimbursement-capstone/reimbursement-backend/src/app.js
 import express from "express";
 import session from "express-session";
 import cookieParser from "cookie-parser";
@@ -33,9 +33,9 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: false, // set true when using HTTPS
-      sameSite: "lax",
-      maxAge: 24 * 60 * 60 * 1000, // 1 day
+      secure: process.env.NODE_ENV === 'production', // ✅ true in production
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // ✅ 'none' for cross-origin
+      maxAge: 24 * 60 * 60 * 1000,
     },
   })
 );
@@ -45,7 +45,9 @@ app.use(flash());
 
 // ✅ CORS (allow cookies)
 const corsOptions = {
-  origin: process.env.CLIENT_URL || "http://localhost:3000",
+  origin: process.env.NODE_ENV === 'production' 
+    ? [process.env.CLIENT_URL, 'https://your-frontend-name.onrender.com'] 
+    : "http://localhost:3000",
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],

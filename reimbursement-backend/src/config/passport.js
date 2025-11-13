@@ -1,3 +1,5 @@
+//reimbursement-capstone/reimbursement-backend/src/config/passport.js
+
 import passport from "passport";
 import { OIDCStrategy } from "passport-azure-ad";
 import dotenv from "dotenv";

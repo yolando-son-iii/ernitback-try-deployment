@@ -1,3 +1,5 @@
+//reimbursement-capstone/reimbursement-backend/src/middlewares/authMiddleware.js
+
 import jwt from "jsonwebtoken";
 
 export const verifyToken = (req, res, next) => {

@@ -1,4 +1,4 @@
-// src/middlewares/auth.js
+// reimbursement-capstone/reimbursement-backend/src/middlewares/auth.js
 export function ensureAuthenticated(req, res, next) {
   if (req.isAuthenticated && req.isAuthenticated()) return next();
   return res.status(401).json({ error: 'Not authenticated' });
